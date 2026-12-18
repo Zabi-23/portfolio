@@ -1,25 +1,26 @@
-
-
-/* CSS RESET */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root {
+  --paper: #F2F4F8;
+  --white: #FFFFFF;
+  --ink: #0C1424;
+  --muted: #55607A;
+  --line: #D7DCE8;
+  --navy: #0F1A33;
+  --navy-2: #16244A;
+  --blue: #3B5BFF;
+  --blue-dark: #2743D6;
+  --sky: #DDE4FF;
+  --amber: #FFC857;
+  --display: "Bricolage Grotesque Variable", "Segoe UI", system-ui, sans-serif;
+  --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --wrap: 1180px;
 }
-
-/* DARK MODE */
-
-#dark {
-  background-color: #5f264a;
-  color: #f4eee0;
-}
-
-/* ======================= */
-@media (max-width: 600px) {
-  .footer {
-    margin: 0;
-    padding: 0;
-    margin-top: 20px;
-    margin-bottom: 20px;
-  }
-}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.65; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+ul, ol, dl, dd { margin: 0; padding: 0; list-style: none; }
+h1, h2, h3, p { margin: 0; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
