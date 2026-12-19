@@ -51,18 +51,56 @@ function GarageCover() {
   );
 }
 
-function KanbanCover() {
-  const cols = [["Backlog", [1, 2]], ["Ready", [1]], ["In Progress", [2]], ["In Review", [1]], ["Done", [2, 1]]];
+function LmsCover() {
+  const nav = [0, 1, 2, 3];
+  const stats = [["#3B5BFF", 100], ["#FFC857", 192], ["#1FB76A", 284]];
+  const gantt = [["#3B5BFF", 146, 36, 152], ["#7C93FF", 184, 40, 172], ["#FFC857", 226, 34, 192]];
+  const rows = [["#1FB76A", 142], ["#FF7A59", 170], ["#6B7BAE", 198]];
   return (
-    <svg viewBox="0 0 400 260" role="img" aria-label="Illustration av en projekttavla" className="cover-svg">
+    <svg viewBox="0 0 400 260" role="img" aria-label="Illustration av en lärplattform med kurser, schema, inlämningar och notifieringar" className="cover-svg">
       <rect width="400" height="260" fill="#1B2B58" />
-      {cols.map(([name, cards], i) => (
-        <g key={name} transform={`translate(${18 + i * 75} 28)`}>
-          <rect width="67" height="204" rx="10" fill="#13204A" />
-          <text x="8" y="22" fontSize="9.5" fontWeight="600" fill="#A9B4D4" fontFamily="system-ui, sans-serif">{name}</text>
-          {cards.map((h, j) => (
-            <rect key={j} x="7" y={34 + j * 62} width="53" height={h === 2 ? 52 : 40} rx="7" fill={name === "Done" ? "#7C93FF" : name === "In Progress" ? "#FFC857" : "#3B5BFF"} opacity={name === "Backlog" ? 0.55 : 0.9} />
-          ))}
+      <rect x="20" y="22" width="360" height="216" rx="14" fill="#13204A" />
+      {/* sidomeny */}
+      <rect x="20" y="22" width="64" height="216" rx="14" fill="#0F1A33" />
+      <rect x="62" y="22" width="22" height="216" fill="#0F1A33" />
+      <rect x="34" y="36" width="22" height="22" rx="7" fill="#3B5BFF" />
+      <rect x="28" y="72" width="48" height="26" rx="8" fill="#1F3170" />
+      {nav.map((i) => (
+        <rect key={i} x="38" y={78 + i * 30} width="14" height="14" rx="4" fill={i === 0 ? "#7C93FF" : "#4A63B8"} />
+      ))}
+      <rect x="38" y="212" width="26" height="6" rx="3" fill="#2C3C6E" />
+      {/* topprad */}
+      <rect x="100" y="36" width="96" height="10" rx="5" fill="#A9B4D4" />
+      <circle cx="324" cy="42" r="10" fill="#2A3F8C" />
+      <circle cx="331" cy="35" r="3.5" fill="#FFC857" />
+      <circle cx="354" cy="42" r="10" fill="#7C93FF" />
+      {/* överblick: nästa aktivitet, deadlines, feedback */}
+      {stats.map(([c, x]) => (
+        <g key={x}>
+          <rect x={x} y="64" width="84" height="50" rx="10" fill="#1B2B58" />
+          <rect x={x + 10} y="74" width="34" height="6" rx="3" fill="#A9B4D4" opacity=".8" />
+          <rect x={x + 10} y="88" width="52" height="14" rx="5" fill={c} />
+          <circle cx={x + 72} cy="77" r="4" fill={c} opacity=".7" />
+        </g>
+      ))}
+      {/* moduler i tidsordning, utan överlapp */}
+      <rect x="100" y="124" width="170" height="102" rx="10" fill="#1B2B58" />
+      <rect x="112" y="134" width="54" height="7" rx="3.5" fill="#A9B4D4" opacity=".8" />
+      <g stroke="#2C3C6E" strokeWidth="1"><line x1="146" x2="146" y1="148" y2="216" /><line x1="184" x2="184" y1="148" y2="216" /><line x1="226" x2="226" y1="148" y2="216" /><line x1="260" x2="260" y1="148" y2="216" /></g>
+      {gantt.map(([c, x, w, y], i) => (
+        <g key={i}>
+          <rect x="112" y={y + 2} width="26" height="6" rx="3" fill="#6B7BAE" opacity=".8" />
+          <rect x={x} y={y} width={w} height="12" rx="6" fill={c} />
+        </g>
+      ))}
+      {/* inlämningar med status */}
+      <rect x="278" y="124" width="90" height="102" rx="10" fill="#1B2B58" />
+      <rect x="290" y="134" width="46" height="7" rx="3.5" fill="#A9B4D4" opacity=".8" />
+      {rows.map(([c, y], i) => (
+        <g key={i}>
+          <circle cx="292" cy={y + 8} r="5" fill={c} />
+          <rect x="304" y={y + 1} width="54" height="6" rx="3" fill="#E4EAFF" opacity=".9" />
+          <rect x="304" y={y + 12} width="36" height="5" rx="2.5" fill="#6B7BAE" opacity=".8" />
         </g>
       ))}
     </svg>
@@ -91,7 +129,7 @@ function Cover({ p }) {
       </div>
     );
   }
-  return <div className="illus">{p.cover === "chart" ? <ChartCover /> : p.cover === "kanban" ? <KanbanCover /> : p.cover === "book" ? <BookCover /> : <GarageCover />}</div>;
+  return <div className="illus">{p.cover === "chart" ? <ChartCover /> : p.cover === "lms" ? <LmsCover /> : p.cover === "book" ? <BookCover /> : <GarageCover />}</div>;
 }
 
 export default function App() {

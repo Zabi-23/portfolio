@@ -41,8 +41,8 @@ export const projects = [
   {
     id: "lms",
     title: "Lexicon LMS",
-    cover: "kanban",
-    stack: ["C#", "Blazor", "Git & GitHub", "GitHub Projects", "Pull requests"],
+    cover: "lms",
+    stack: ["C#", "Blazor Web App", "ASP.NET Core API", "Identity & JWT", "YARP", "EF Core", "GitHub Projects"],
     repo: "https://github.com/Zabi-Sideqi/Lexicon-LMS",
   },
 ];
@@ -77,7 +77,7 @@ export const copy = {
       tracker: { type: "Fullstack-applikation", desc: "Ett verktyg för att registrera inkomster och utgifter och följa sin ekonomi i en dashboard. Med JWT-inloggning, statistik, Excel-export och uppladdning av profilbild." },
       garage: { type: ".NET · Backend", desc: "Ett parkeringssystem i ASP.NET Core MVC. Medlemmar registrerar fordon och startar och avslutar parkeringar, admin hanterar platser och statistik. Identity med roller, prisberäkning, historik och kvitton. Databasmigrationer och deploy till Azure körs via GitHub Actions." },
       quotes: { type: "Angular + .NET", desc: "En applikation för böcker och egna citat. Angular 20 mot ett ASP.NET Core Web API med JWT-inloggning, skyddade routes, validering, ljust och mörkt läge. Körs på Azure App Service med Azure SQL." },
-      lms: { type: "Slutprojekt · Grupp", desc: "Lexicons slutprojekt 2026, som vi utvecklar tillsammans. Vi planerar med user stories i GitHub Projects, arbetar i egna feature-branches och granskar varandras kod i pull requests." },
+      lms: { type: "Lärplattform · Slutprojekt i grupp", desc: "En lärplattform (LMS, Learning Management System) för Lexicons utbildningar. Plattformen samlar kurser, moduler, schema, kursmaterial, inlämningsuppgifter och feedback för både student och lärare, med egna vyer och dashboards för respektive roll. Blazor Web App mot ett API med Identity och JWT, via en BFF med YARP, och lagerindelad backend (controllers, services, repositories, EF Core). Arbetssätt: fyra sprintar med GitHub Projects, feature-branches och pull requests med code review." },
     },
     aboutTitle: "Från klassrum till kodbas",
     about: [
@@ -133,7 +133,7 @@ export const copy = {
       tracker: { type: "Full-stack application", desc: "A tool for recording income and expenses and following your finances in a dashboard. With JWT sign-in, statistics, Excel export and profile photo upload." },
       garage: { type: ".NET · Backend", desc: "A parking system in ASP.NET Core MVC. Members register vehicles and start and finish parkings, admins manage spots and statistics. Identity with roles, price calculation, history and receipts. Database migrations and Azure deployment run through GitHub Actions." },
       quotes: { type: "Angular + .NET", desc: "An application for books and personal quotes. Angular 20 against an ASP.NET Core Web API with JWT sign-in, protected routes, validation, and light and dark mode. Runs on Azure App Service with Azure SQL." },
-      lms: { type: "Final project · Team", desc: "Lexicon's 2026 final project, built together as a team. We plan with user stories in GitHub Projects, work in our own feature branches and review each other's code in pull requests." },
+      lms: { type: "Learning platform · Team final project", desc: "A learning management system (LMS) for Lexicon\'s courses. The platform brings together courses, modules, schedules, course material, assignments and feedback for both students and teachers, with separate views and dashboards for each role. Blazor Web App against an API with Identity and JWT, through a BFF with YARP, and a layered backend (controllers, services, repositories, EF Core). Way of working: four sprints with GitHub Projects, feature branches and pull requests with code review." },
     },
     aboutTitle: "From classroom to codebase",
     about: [
